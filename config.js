@@ -16,6 +16,7 @@ window.WEDDING = {
     parents: ["Mrs. Shashi Jain", "Mr. Kamlesh Kumar Jain"],
     parentsOnBrideSide: ["Mrs. Shashi", "Mr. Kamlesh Kumar Jain"],
   },
+  // On the bride's side the couple's name cards show first names only (no Jain / Shamanyu).
   groom: {
     name: "Shubham",
     fullName: "Shubham Shamanyu",
@@ -59,7 +60,8 @@ window.WEDDING = {
     {
       label: "Day One", date: "Sunday, 17 January 2027", short: "Sun, 17 Jan", key: "17 Jan", rsvp: true,
       events: [
-        { name: "Check-in", hindi: "आगमन", time: "9:00 AM", note: "Please carry an Aadhaar card for every guest for hotel check-in." },
+        { name: "Check-in", hindi: "आगमन", time: "9:00 AM", note: "Please carry an Aadhaar card for every guest for hotel check-in.",
+          noteOnBrideSide: "Please forward us the copy of Adhar card for every guest for hotel check-in." },
         { name: "Lagan", hindi: "लगन", time: "11:00 AM", side: "bride" },
         { name: "Haldi", hindi: "हल्दी", time: "1:00 PM", dress: "Shades of yellow" },
         { name: "Sangeet", hindi: "संगीत", time: "7:00 PM" },
@@ -104,6 +106,34 @@ window.WEDDING = {
       modes: [{ key: "Flight", label: "✈️ Flight" }, { key: "Train", label: "🚆 Train" }, { key: "Road", label: "🚗 Road" }],
     },
   },
+
+  // "Best Regards" from the bride's family: only on the bride's side 17–18 Jan invitation, just before the RSVP.
+  // Each group is a heading plus lines; an empty string adds a small gap between blocks.
+  brideFamily: [
+    { heading: "Paternal Family", lines: [
+      "Smt. Munni Jain – Shri Gyan Chand Jain",
+      "Smt. Shimla Jain – Shri Har Prasad Jain",
+      "Smt. Suman Jain – Shri Ravindra Jain",
+      "",
+      "Shri Munnalal Jain, Ramesh Jain, Rakesh Jain, Ravindra Jain, Virendra Jain, Naresh, Chakresh, Sanjay, Manish, Deep Chand, Pawan, Pankaj, Vishal, Nikhil, Abhishek, Lucky",
+      "",
+      "& Entire Nayak Family",
+    ] },
+    { heading: "Maternal Family", lines: [
+      "Smt. Gunmala – Shri Sumat Chand Jain",
+      "Smt. Manju – Shri Satyendra Jain",
+      "Smt. Rajni – Shri Rakesh Jain",
+      "Smt. Sadhana – Shri Chakresh Jain, Suryan Jain",
+      "& Entire Purnarawat Family",
+      "",
+      "Smt. Saras – W/o L. Shri Ashok Kumar Jain",
+      "Smt. Deepali – Shri Praveen Jain",
+      "Smt. Kalpana – Shri Umang Jain",
+      "Smt. Reena – Shri Tarun Jain",
+      "& Entire Baretha Family",
+    ] },
+    { heading: "With Best Compliments From", lines: ["Kanishk, Anshika and baby Samarrthya"] },
+  ],
 
   // Points of contact, shown in this order as one list. host: "bride" / "groom" shows a group only on that family's invitations.
   contacts: [

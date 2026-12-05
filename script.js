@@ -27,7 +27,8 @@
   // "Daughter of / Mrs. … / & / Mr. …", one name per line.
   // First name and surname on separate lines, so the names (and the text under them) can be larger.
   document.querySelectorAll("[data-name]").forEach((el) => {
-    const [first, ...rest] = W[el.dataset.name].fullName.split(" ");
+    const person = W[el.dataset.name];
+    const [first, ...rest] = (HOST === "bride" ? person.name : person.fullName).split(" ");
     el.innerHTML = `<span>${esc(first)}</span> <span>${esc(rest.join(" "))}</span>`;
   });
   document.querySelectorAll("[data-parents]").forEach((el) => {
@@ -38,6 +39,7 @@
   $("#mapFrame").src = W.venue.mapsEmbed;
   $("#mapsLink").href = W.venue.mapsLink;
 
+  const note = (e) => (HOST === "bride" && e.noteOnBrideSide) || e.note;
   $("#eventList").innerHTML = days.map((day) => `
     <article class="day">
       <header class="day-head">
@@ -52,7 +54,7 @@
             ${e.hindi ? `<p class="hindi">${esc(e.hindi)}</p>` : ""}
             <h4>${esc(e.name)}</h4>
             ${e.dress ? `<p class="dress"><span>Dress code</span> ${esc(e.dress)}</p>` : ""}
-            ${e.note ? `<p class="dress"><span>Note</span> ${esc(e.note)}</p>` : ""}
+            ${note(e) ? `<p class="dress"><span>Note</span> ${esc(note(e))}</p>` : ""}
           </div>
         </li>`).join("")}
       </ol>
@@ -77,6 +79,16 @@
         </p>
       </div>`).join("")}
     </div>`;
+
+  // Bride's family blessings: bride's side, 17–18 Jan only.
+  if (HOST === "bride" && INVITE === "full" && W.brideFamily) {
+    $("#blessingList").innerHTML = W.brideFamily.map((g) => `
+      <div class="blessing-group">
+        <h3>${esc(g.heading)}</h3>
+        ${g.lines.map((l) => (l ? `<p>${esc(l)}</p>` : '<p class="gap" aria-hidden="true"></p>')).join("")}
+      </div>`).join("");
+    $("#blessings").hidden = false;
+  }
 
   /* ---------- Hero mandala (fine gold line-art, built from repeated petals) ---------- */
   (() => {
@@ -342,7 +354,7 @@
       $("#doneText").innerHTML = `Thank you for letting us know, ${first}. Your blessings mean the world to us.`;
     } else {
       $("#doneTitle").textContent = "Yay! See you in Bengaluru 🎉";
-      $("#doneText").innerHTML = `Thank you, ${first}! We've received your RSVP. ${INVITE === "full" ? "Our wedding planner will get in touch closer to the date about your travel and stay. Please remember to carry an Aadhaar card for every guest for hotel check-in." : "We can't wait to celebrate with you."}`;
+      $("#doneText").innerHTML = `Thank you, ${first}! We've received your RSVP. ${INVITE === "full" ? "Our wedding planner will get in touch closer to the date about your travel and stay. " + (HOST === "bride" ? "Please forward us the copy of Adhar card for every guest for hotel check-in." : "Please remember to carry an Aadhaar card for every guest for hotel check-in.") : "We can't wait to celebrate with you."}`;
       if (!reduced) burst(60);
     }
     $("#doneText").insertAdjacentHTML("beforeend", "<br><br>Need to change your answer? Just submit the form again with the same number.");
