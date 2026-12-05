@@ -107,7 +107,8 @@ window.WEDDING = {
     },
   },
 
-  // "Best Regards" from the bride's family: only on the bride's side 17–18 Jan invitation, just before the RSVP.
+  // "Best Regards" from the bride's family, just before the RSVP: only on srishtishubham.com/abhinandan
+  // (bride's side, 17–18 Jan, built with data-family="yes").
   // Each group is a heading plus lines; an empty string adds a small gap between blocks.
   brideFamily: [
     { heading: "Paternal Family", lines: [

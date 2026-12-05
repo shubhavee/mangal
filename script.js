@@ -80,8 +80,8 @@
       </div>`).join("")}
     </div>`;
 
-  // Bride's family blessings: bride's side, 17–18 Jan only.
-  if (HOST === "bride" && INVITE === "full" && W.brideFamily) {
+  // Bride's family blessings: only on the invitation built with data-family="yes" (bride's side, 17–18 Jan).
+  if (document.documentElement.dataset.family === "yes" && W.brideFamily) {
     $("#blessingList").innerHTML = W.brideFamily.map((g) => `
       <div class="blessing-group">
         <h3>${esc(g.heading)}</h3>
